@@ -39,8 +39,15 @@ const OUT = "/output/entry.txt";
 
 // The gate allows 1 to 16 characters of UTF-8 text, not only
 // whitespace. "Reentry" is 7 characters; assert the bound here so a
-// future edit to the word cannot silently break the gate.
-if ([...WORD].length < 1 || [...WORD].length > 16 || !/\S/.test(WORD)) {
+// future edit to the word cannot silently break the gate. A single
+// word also holds no whitespace at all: a space inside would make it
+// two words, which the judge reads as not one word.
+if (
+  [...WORD].length < 1 ||
+  [...WORD].length > 16 ||
+  !/\S/.test(WORD) ||
+  /\s/.test(WORD)
+) {
   throw new Error(`word fails the gate: ${JSON.stringify(WORD)}`);
 }
 
